@@ -14,14 +14,12 @@ export default async (req) => {
     const apiKey = process.env.GOOGLE_API_KEY;
 
     if (!apiUrl || !apiKey) {
-      throw new Error("Server configuration missing");
+      throw new Error("GOOGLE_API_URL বা GOOGLE_API_KEY পাওয়া যায়নি");
     }
 
     const response = await fetch(apiUrl, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...body,
         apiKey: apiKey
@@ -29,7 +27,17 @@ export default async (req) => {
       redirect: "follow"
     });
 
-    const result = await response.json();
+    const raw = await response.text();
+
+    let result;
+    try {
+      result = JSON.parse(raw);
+    } catch (e) {
+      throw new Error(
+        "Google API JSON দেয়নি। HTTP: " +
+        response.status + " | " + raw.slice(0, 250)
+      );
+    }
 
     return new Response(JSON.stringify(result), {
       status: 200,
@@ -43,7 +51,7 @@ export default async (req) => {
     return new Response(
       JSON.stringify({
         success: false,
-        message: "সার্ভারে সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+        message: error.message
       }),
       {
         status: 500,
