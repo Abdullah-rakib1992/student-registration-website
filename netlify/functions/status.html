@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আবেদনের অবস্থা</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#eef3f9;
+  padding:20px;
+  margin:0;
+}
+.box{
+  max-width:500px;
+  margin:60px auto;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 3px 15px #0001;
+}
+input,button{
+  width:100%;
+  padding:13px;
+  margin-top:12px;
+  box-sizing:border-box;
+  border-radius:7px;
+}
+input{border:1px solid #bbb}
+button{
+  background:#145da0;
+  color:white;
+  border:0;
+  cursor:pointer;
+}
+#result{
+  margin-top:20px;
+  font-weight:bold;
+  line-height:1.8;
+}
+a{color:#145da0}
+</style>
+</head>
+
+<body>
+<div class="box">
+
+<h2>আবেদনের অবস্থা</h2>
+
+<input
+  id="appId"
+  placeholder="Application ID লিখুন"
+  autocomplete="off"
+>
+
+<button id="checkBtn" onclick="checkStatus()">
+Status দেখুন
+</button>
+
+<div id="result"></div>
+
+<p><a href="index.html">Registration Form-এ ফিরে যান</a></p>
+
+</div>
+
+<script>
+async function checkStatus(){
+
+  const id = document.getElementById("appId")
+    .value.trim();
+
+  const result = document.getElementById("result");
+  const btn = document.getElementById("checkBtn");
+
+  if(!id){
+    alert("Application ID লিখুন");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerText = "খোঁজা হচ্ছে...";
+  result.innerText = "";
+
+  try{
+    const response = await fetch(
+      "/.netlify/functions/api",
+      {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          action:"status",
+          applicationId:id
+        })
+      }
+    );
+
+    const r = await response.json();
+
+    if(!r.success){
+      throw new Error(r.message || "Application ID পাওয়া যায়নি।");
+    }
+
+    let msg =
+      r.status === "Approved"
+        ? "Submission Complete"
+        : r.status === "Rejected"
+        ? "Application Rejected"
+        : "Admin Verification in Progress";
+
+    result.style.color =
+      r.status === "Rejected" ? "red" : "green";
+
+    result.innerText = msg;
+
+  }catch(error){
+    result.style.color = "red";
+    result.innerText = error.message;
+  }
+
+  btn.disabled = false;
+  btn.innerText = "Status দেখুন";
+}
+</script>
+
+</body>
+</html>
