@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>শিক্ষার্থী তথ্য নিবন্ধন</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#eef3f9;
+  padding:15px;
+  margin:0;
+}
+.box{
+  max-width:750px;
+  margin:auto;
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  box-shadow:0 3px 15px #0001;
+}
+h2{text-align:center;color:#145da0}
+h3{
+  background:#e5efff;
+  padding:10px;
+  color:#174a7e;
+  border-radius:5px;
+}
+label{
+  display:block;
+  margin-top:12px;
+  font-weight:bold;
+}
+input{
+  width:100%;
+  padding:11px;
+  margin-top:5px;
+  border:1px solid #bbb;
+  border-radius:6px;
+}
+button{
+  width:100%;
+  padding:14px;
+  background:#145da0;
+  color:white;
+  border:0;
+  border-radius:7px;
+  margin-top:20px;
+  font-size:17px;
+  cursor:pointer;
+}
+button:disabled{opacity:.6}
+#result{
+  margin-top:20px;
+  text-align:center;
+  line-height:1.8;
+}
+.success{color:green}
+.error{color:red}
+.nav{
+  text-align:center;
+  margin-top:18px;
+}
+.nav a{color:#145da0}
+</style>
+</head>
+
+<body>
+<div class="box">
+
+<h2>শিক্ষার্থী তথ্য নিবন্ধন ফরম</h2>
+
+<form id="studentForm">
+
+<h3>ব্যক্তিগত তথ্য</h3>
+
+<label>শিক্ষার্থীর নাম</label>
+<input name="studentName" required>
+
+<label>বাবার নাম</label>
+<input name="fatherName" required>
+
+<label>মায়ের নাম</label>
+<input name="motherName" required>
+
+<label>ফোন নম্বর</label>
+<input name="phone" type="tel" required>
+
+<label>ইমেইল</label>
+<input name="email" type="email" required>
+
+<label>স্থায়ী ঠিকানা</label>
+<input name="permanentAddress" required>
+
+<h3>SSC তথ্য</h3>
+
+<label>বোর্ড</label>
+<input name="sscBoard" required>
+
+<label>প্রতিষ্ঠান</label>
+<input name="sscSchool" required>
+
+<label>পাসের বছর</label>
+<input name="sscYear" required>
+
+<label>SSC Roll</label>
+<input name="sscRoll" required>
+
+<label>Registration Number</label>
+<input name="sscReg" required>
+
+<label>GPA</label>
+<input name="sscGpa" required>
+
+<h3>HSC তথ্য</h3>
+
+<label>বোর্ড</label>
+<input name="hscBoard" required>
+
+<label>কলেজ</label>
+<input name="hscCollege" required>
+
+<label>পাসের বছর</label>
+<input name="hscYear" required>
+
+<label>HSC Roll</label>
+<input name="hscRoll" required>
+
+<label>Registration Number</label>
+<input name="hscReg" required>
+
+<label>GPA</label>
+<input name="hscGpa" required>
+
+<h3>Diploma তথ্য</h3>
+
+<label>Technology / Subject</label>
+<input name="dipTechnology" required>
+
+<label>প্রতিষ্ঠান</label>
+<input name="dipInstitute" required>
+
+<label>Board / University</label>
+<input name="dipBoard" required>
+
+<label>পাসের বছর</label>
+<input name="dipYear" required>
+
+<label>Roll</label>
+<input name="dipRoll" required>
+
+<label>Registration Number</label>
+<input name="dipReg" required>
+
+<label>CGPA</label>
+<input name="dipCgpa" required>
+
+<h3>BSc তথ্য</h3>
+
+<label>University</label>
+<input name="bscUniversity" required>
+
+<label>প্রতিষ্ঠান</label>
+<input name="bscInstitution" required>
+
+<label>Department</label>
+<input name="bscDepartment" required>
+
+<label>পাসের বছর</label>
+<input name="bscYear" required>
+
+<label>Student ID / Roll</label>
+<input name="bscId" required>
+
+<label>Registration Number</label>
+<input name="bscReg" required>
+
+<label>CGPA</label>
+<input name="bscCgpa" required>
+
+<button type="submit" id="submitBtn">
+আবেদন জমা দিন
+</button>
+
+</form>
+
+<div id="result"></div>
+
+<div class="nav">
+<a href="status.html">আবেদনের অবস্থা যাচাই করুন</a>
+</div>
+
+</div>
+
+<script>
+const form = document.getElementById("studentForm");
+const btn = document.getElementById("submitBtn");
+const result = document.getElementById("result");
+
+form.addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  btn.disabled = true;
+  btn.innerText = "জমা হচ্ছে...";
+  result.innerText = "";
+
+  const data = Object.fromEntries(
+    new FormData(form).entries()
+  );
+
+  try {
+    const response = await fetch(
+      "/.netlify/functions/api",
+      {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+          action: "submit",
+          ...data
+        })
+      }
+    );
+
+    const r = await response.json();
+
+    if (!r.success) {
+      throw new Error(r.message || "আবেদন জমা হয়নি");
+    }
+
+    result.className = "success";
+    result.innerHTML =
+      "<h3>আবেদন গ্রহণ করা হয়েছে</h3>" +
+      "<p>আপনার Application ID:</p>" +
+      "<strong></strong>" +
+      "<p>আপনার আবেদন যাচাই প্রক্রিয়াধীন।</p>";
+
+    result.querySelector("strong").textContent =
+      r.applicationId;
+
+    form.reset();
+    btn.innerText = "জমা সম্পন্ন";
+
+  } catch(error) {
+    result.className = "error";
+    result.textContent =
+      error.message || "সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+
+    btn.disabled = false;
+    btn.innerText = "আবেদন জমা দিন";
+  }
+});
+</script>
+
+</body>
+</html>
