@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -8,12 +8,14 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   font-family:Arial,sans-serif;
   background:#eef3f9;
   padding:15px;
   margin:0;
 }
+
 .box{
   max-width:750px;
   margin:auto;
@@ -22,25 +24,31 @@ body{
   border-radius:12px;
   box-shadow:0 3px 15px #0001;
 }
+
 h2{text-align:center;color:#145da0}
+
 h3{
   background:#e5efff;
   padding:10px;
   color:#174a7e;
   border-radius:5px;
 }
+
 label{
   display:block;
   margin-top:12px;
   font-weight:bold;
 }
-input{
+
+input,select{
   width:100%;
   padding:11px;
   margin-top:5px;
   border:1px solid #bbb;
   border-radius:6px;
+  background:white;
 }
+
 button{
   width:100%;
   padding:14px;
@@ -52,23 +60,83 @@ button{
   font-size:17px;
   cursor:pointer;
 }
+
 button:disabled{opacity:.6}
+
 #result{
   margin-top:20px;
   text-align:center;
   line-height:1.8;
 }
+
 .success{color:green}
 .error{color:red}
+
 .nav{
   text-align:center;
   margin-top:18px;
 }
+
 .nav a{color:#145da0}
+
+/* Email verification message */
+
+.verification{
+  min-height:65vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px 10px;
+}
+
+.email-icon{
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  background:#fdecec;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:22px;
+}
+
+.email-icon svg{
+  width:48px;
+  height:48px;
+  stroke:#dc2626;
+  fill:none;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.verification-title{
+  color:#159447;
+  font-size:25px;
+  font-weight:bold;
+  line-height:1.5;
+  margin:0;
+}
+
+.verification-wait{
+  color:#222;
+  font-size:15px;
+  margin-top:10px;
+}
+
+.application-id{
+  color:#444;
+  font-size:14px;
+  margin-top:18px;
+  word-break:break-word;
+}
 </style>
 </head>
 
 <body>
+
 <div class="box">
 
 <h2>শিক্ষার্থী তথ্য নিবন্ধন ফরম</h2>
@@ -77,109 +145,120 @@ button:disabled{opacity:.6}
 
 <h3>ব্যক্তিগত তথ্য</h3>
 
-<label>শিক্ষার্থীর নাম</label>
+<label>শিক্ষার্থীর নাম *</label>
 <input name="studentName" required>
 
-<label>বাবার নাম</label>
+<label>বাবার নাম *</label>
 <input name="fatherName" required>
 
 <label>মায়ের নাম</label>
-<input name="motherName" required>
+<input name="motherName">
 
-<label>ফোন নম্বর</label>
+<label>Date of Birth *</label>
+<input type="date" name="dateOfBirth" required>
+
+<label>Gender *</label>
+<select name="gender" required>
+  <option value="">Gender নির্বাচন করুন</option>
+  <option value="Male">Male</option>
+  <option value="Female">Female</option>
+  <option value="Other">Other</option>
+</select>
+
+<label>ফোন নম্বর *</label>
 <input name="phone" type="tel" required>
 
-<label>ইমেইল</label>
+<label>ইমেইল *</label>
 <input name="email" type="email" required>
 
 <label>স্থায়ী ঠিকানা</label>
-<input name="permanentAddress" required>
+<input name="permanentAddress">
 
 <h3>SSC তথ্য</h3>
 
-<label>বোর্ড</label>
+<label>বোর্ড *</label>
 <input name="sscBoard" required>
 
-<label>প্রতিষ্ঠান</label>
+<label>প্রতিষ্ঠান *</label>
 <input name="sscSchool" required>
 
-<label>পাসের বছর</label>
+<label>পাসের বছর *</label>
 <input name="sscYear" required>
 
-<label>SSC Roll</label>
+<label>SSC Roll *</label>
 <input name="sscRoll" required>
 
-<label>Registration Number</label>
+<label>Registration Number *</label>
 <input name="sscReg" required>
 
-<label>GPA</label>
+<label>GPA *</label>
 <input name="sscGpa" required>
 
-<h3>HSC তথ্য</h3>
+<h3>HSC তথ্য (ঐচ্ছিক)</h3>
 
 <label>বোর্ড</label>
-<input name="hscBoard" required>
+<input name="hscBoard">
 
 <label>কলেজ</label>
-<input name="hscCollege" required>
+<input name="hscCollege">
 
 <label>পাসের বছর</label>
-<input name="hscYear" required>
+<input name="hscYear">
 
 <label>HSC Roll</label>
-<input name="hscRoll" required>
+<input name="hscRoll">
 
 <label>Registration Number</label>
-<input name="hscReg" required>
+<input name="hscReg">
 
 <label>GPA</label>
-<input name="hscGpa" required>
+<input name="hscGpa">
 
 <h3>Diploma তথ্য</h3>
 
-<label>Technology / Subject</label>
+<label>Technology / Subject *</label>
 <input name="dipTechnology" required>
 
-<label>প্রতিষ্ঠান</label>
+<label>প্রতিষ্ঠান *</label>
 <input name="dipInstitute" required>
 
-<label>Board / University</label>
+<label>Board / University *</label>
 <input name="dipBoard" required>
 
-<label>পাসের বছর</label>
+<label>পাসের বছর *</label>
 <input name="dipYear" required>
 
-<label>Roll</label>
+<label>Roll *</label>
 <input name="dipRoll" required>
 
-<label>Registration Number</label>
+<label>Registration Number *</label>
 <input name="dipReg" required>
 
-<label>CGPA</label>
+<label>CGPA *</label>
 <input name="dipCgpa" required>
 
-<h3>BSc তথ্য</h3>
+<h3>BSc তথ্য (ঐচ্ছিক)</h3>
 
 <label>University</label>
-<input name="bscUniversity" required>
+<input name="bscUniversity">
 
 <label>প্রতিষ্ঠান</label>
-<input name="bscInstitution" required>
+<input name="bscInstitution">
 
 <label>Department</label>
-<input name="bscDepartment" required>
+<input name="bscDepartment">
 
 <label>পাসের বছর</label>
-<input name="bscYear" required>
+<input name="bscYear">
 
 <label>Student ID / Roll</label>
-<input name="bscId" required>
+<input name="bscId">
 
 <label>Registration Number</label>
-<input name="bscReg" required>
+<input name="bscReg">
 
 <label>CGPA</label>
-<input name="bscCgpa" required>
+<input name="bscCgpa">
 
 <button type="submit" id="submitBtn">
 আবেদন জমা দিন
@@ -189,7 +268,7 @@ button:disabled{opacity:.6}
 
 <div id="result"></div>
 
-<div class="nav">
+<div class="nav" id="nav">
 <a href="status.html">আবেদনের অবস্থা যাচাই করুন</a>
 </div>
 
@@ -199,13 +278,14 @@ button:disabled{opacity:.6}
 const form = document.getElementById("studentForm");
 const btn = document.getElementById("submitBtn");
 const result = document.getElementById("result");
+const nav = document.getElementById("nav");
 
 form.addEventListener("submit", async function(e){
   e.preventDefault();
 
   btn.disabled = true;
   btn.innerText = "জমা হচ্ছে...";
-  result.innerText = "";
+  result.innerHTML = "";
 
   const data = Object.fromEntries(
     new FormData(form).entries()
@@ -230,18 +310,39 @@ form.addEventListener("submit", async function(e){
       throw new Error(r.message || "আবেদন জমা হয়নি");
     }
 
+    form.style.display = "none";
+    nav.style.display = "none";
+
     result.className = "success";
-    result.innerHTML =
-      "<h3>আবেদন গ্রহণ করা হয়েছে</h3>" +
-      "<p>আপনার Application ID:</p>" +
-      "<strong></strong>" +
-      "<p>আপনার আবেদন যাচাই প্রক্রিয়াধীন।</p>";
 
-    result.querySelector("strong").textContent =
+    result.innerHTML = `
+      <div class="verification">
+
+        <div class="email-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m3 7 9 6 9-6"></path>
+            <path d="M16 16l2 2 4-4"></path>
+          </svg>
+        </div>
+
+        <p class="verification-title">
+          Email verification প্রক্রিয়াধীন রয়েছে.....
+        </p>
+
+        <p class="verification-wait">
+          অনুগ্রহপূর্বক অপেক্ষা করুন।
+        </p>
+
+        <p class="application-id">
+          Application ID: <strong id="applicationId"></strong>
+        </p>
+
+      </div>
+    `;
+
+    document.getElementById("applicationId").textContent =
       r.applicationId;
-
-    form.reset();
-    btn.innerText = "জমা সম্পন্ন";
 
   } catch(error) {
     result.className = "error";
@@ -256,3 +357,5 @@ form.addEventListener("submit", async function(e){
 
 </body>
 </html>
+```
+
